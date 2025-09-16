@@ -10,20 +10,20 @@
     {{ error() }}
     <button class="btn" (click)="goBack()">Go Back</button>
   </div>
-  } @if(contact()){
+  } @if(contact(); as contactValue){
   <div class="contact-detail-card">
     <div class="contact-header">
       <div class="contact-avatar-large">
         <img
-          [src]="getContactImage(contact()!)"
-          [alt]="contact()!.name"
+          [src]="getContactImage(contactValue)"
+          [alt]="contactValue.name"
           (error)="$event.target.src = getDefaultAvatar()"
         />
       </div>
       <div class="contact-info">
-        <h1>{{ contact()!.name }}</h1>
-        @if(contact()!.full_address){
-        <p class="location">{{ contact()!.full_address }}</p>
+        <h1>{{ contactValue.name }}</h1>
+        @if(contactValue.full_address){
+        <p class="location">{{ contactValue.full_address }}</p>
         }
       </div>
     </div>
@@ -45,35 +45,35 @@
         <h3>Contact Information</h3>
         <div class="detail-item">
           <span class="label">Email:</span>
-          <span class="value email">{{ contact()!.email }}</span>
+          <span class="value email">{{ contactValue.email }}</span>
         </div>
         <div class="detail-item">
           <span class="label">Phone:</span>
-          <span class="value phone">{{ contact()!.phone }}</span>
+          <span class="value phone">{{ contactValue.phone }}</span>
         </div>
-        @if(contact()!.cell){
+        @if(contactValue.cell){
         <div class="detail-item">
           <span class="label">Cell:</span>
-          <span class="value phone">{{ contact()!.cell }}</span>
+          <span class="value phone">{{ contactValue.cell }}</span>
         </div>
         }
       </div>
 
-      @if(contact()!.age){
+      @if(contactValue.age){
       <div class="detail-section">
         <h3>Personal Information</h3>
         <div class="detail-item">
           <span class="label">Age:</span>
-          <span class="value">{{ contact()!.age }} years old</span>
+          <span class="value">{{ contactValue.age }} years old</span>
         </div>
       </div>
-      } @if(contact()!.registration_date){
+      } @if(contactValue.registration_date){
       <div class="detail-section">
         <h3>Account Information</h3>
         <div class="detail-item">
           <span class="label">Registered:</span>
           <span class="value">{{
-            contact()!.registration_date | date : "mediumDate"
+            contactValue.registration_date | date : "mediumDate"
           }}</span>
         </div>
       </div>

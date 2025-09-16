@@ -1,94 +1,16 @@
-.contact-detail-container {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #f8f9fa;
-  padding: 0;
-}
+/* Use global page-container, page-header, card, card-header classes */
 
 .detail-actions {
-  margin-bottom: 24px;
+  margin-bottom: var(--s6);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 0 20px; /* Add some padding on mobile */
-}
-
-.btn {
-  padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  width: 100%;
-  max-width: 280px; /* Limit button width on mobile */
-  margin: 0 auto; /* Center the buttons */
-}
-
-.btn-primary {
-  background-color: #007bff;
-  color: white;
-}
-
-.btn-primary:hover {
-  background-color: #0056b3;
-}
-
-.btn-danger {
-  background-color: #dc3545;
-  color: white;
-}
-
-.btn-danger:hover:not(:disabled) {
-  background-color: #c82333;
-}
-
-.btn-danger:disabled {
-  background-color: #6c757d;
-  cursor: not-allowed;
-}
-
-.header {
-  background: white;
-  padding: 16px 20px;
-  border-bottom: 1px solid #e9ecef;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.back-btn {
-  background: none;
-  border: none;
-  color: #007bff;
-  font-size: 16px;
-  cursor: pointer;
-  padding: 8px 0;
-}
-
-.back-btn:hover {
-  color: #0056b3;
-}
-
-.contact-detail-card {
-  background: white;
-  margin: 20px;
-  border-radius: 12px;
-  border: 1px solid #e9ecef;
-  overflow: hidden;
-}
-
-.contact-header {
-  background: linear-gradient(135deg, #007bff, #0056b3);
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
+  gap: var(--s3);
+  padding: 0 var(--s5);
 }
 
 .contact-avatar-large {
-  margin-bottom: 16px;
+  margin-bottom: var(--s4);
 }
 
 .contact-avatar-large img {
@@ -101,23 +23,21 @@
 }
 
 .contact-info h1 {
-  font-size: 28px;
+  font-size: var(--f28);
   font-weight: 600;
-  margin: 0 0 8px 0;
+  margin: 0 0 var(--s2) 0;
 }
 
 .contact-info .location {
-  font-size: 16px;
+  font-size: var(--f16);
   opacity: 0.9;
   margin: 0;
 }
 
-.contact-details {
-  padding: 24px 20px;
-}
+/* Use global card-content class */
 
 .detail-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--s4);
 }
 
 .detail-section:last-child {
@@ -125,20 +45,18 @@
 }
 
 .detail-section h3 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #212529;
-  margin: 0 0 16px 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e9ecef;
+  font-size: var(--f18);
+  margin: 0 0 var(--s2);
+  padding-bottom: var(--s2);
+  border-bottom: 2px solid var(--border);
 }
 
 .detail-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #f8f9fa;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .detail-item:last-child {
@@ -147,83 +65,34 @@
 
 .label {
   font-weight: 500;
-  color: #6c757d;
-  font-size: 14px;
+  color: var(--muted);
+  font-size: var(--f14);
 }
 
 .value {
-  font-size: 16px;
-  color: #212529;
+  font-size: var(--f16);
+  color: var(--text);
   text-align: right;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .value.email {
-  color: #007bff;
+  color: var(--primary);
   font-weight: 500;
 }
 
 .value.phone {
-  color: #28a745;
+  color: var(--success);
   font-weight: 500;
 }
 
-.loading,
-.error-message {
-  text-align: center;
-  padding: 40px 20px;
-  color: #6c757d;
-}
-
-.error-message {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-  border-radius: 8px;
-  margin: 20px;
-}
-
-.btn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 12px;
-}
-
-.btn:hover {
-  background-color: #0056b3;
-}
+/* Loading and error styles now in global styles.css */
 
 @media (min-width: 768px) {
   .detail-actions {
     flex-direction: row;
     justify-content: center;
-    gap: 16px;
-  }
-
-  .btn {
-    min-width: 140px;
-  }
-
-  .contact-detail-container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .header {
-    padding: 24px 32px;
-  }
-
-  .contact-detail-card {
-    margin: 24px 32px;
-  }
-
-  .contact-header {
-    padding: 40px 32px;
+    gap: var(--s4);
   }
 
   .contact-avatar-large img {
@@ -232,43 +101,24 @@
   }
 
   .contact-info h1 {
-    font-size: 32px;
-  }
-
-  .contact-details {
-    padding: 32px;
-  }
-
-  .detail-section h3 {
-    font-size: 20px;
+    font-size: var(--f32);
   }
 
   .detail-item {
-    padding: 16px 0;
+    padding: var(--s4) 0;
   }
 
   .label {
-    font-size: 16px;
+    font-size: var(--f16);
   }
 
   .value {
-    font-size: 18px;
-  }
-
-  .btn {
-    width: auto;
-    min-width: 140px;
-    padding: 12px 24px;
+    font-size: var(--f18);
   }
 }
 
 @media (min-width: 1024px) {
   .detail-actions {
-    gap: 20px;
-  }
-
-  .btn {
-    min-width: 160px;
-    padding: 14px 28px;
+    gap: var(--s5);
   }
 }
