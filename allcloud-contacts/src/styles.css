@@ -1,1 +1,219 @@
-/* You can add global styles to this file, and also import other style files */
+/* styles.css */
+:root {
+  /* Colors */
+  --white: #fff;
+  --bg: #f8f9fa;
+  --text: #212529;
+  --muted: #6c757d;
+  --primary: #007bff;
+  --primary-600: #0056b3;
+  --danger: #dc3545;
+  --success: #28a745;
+  --border: #e9ecef;
+  --border-light: #ced4da;
+  --error-bg: #f8d7da;
+  --error-text: #721c24;
+  --error-border: #f5c6cb;
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+
+  /* Border Radius */
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+
+  /* Typography */
+  --f12: 12px;
+  --f14: 14px;
+  --f16: 16px;
+  --f18: 18px;
+  --f24: 24px;
+  --f28: 28px;
+  --f32: 32px;
+}
+/* Common Layout Components */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg);
+  padding: 0;
+}
+
+.page-header {
+  background: var(--white);
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.page-header h1 {
+  font-size: var(--f24);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--s4) 0;
+  text-align: center;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-12);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-600));
+  color: var(--white);
+  padding: var(--s6) var(--s5);
+  text-align: center;
+}
+
+.card-header h1 {
+  font-size: var(--f24);
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-content {
+  padding: var(--s6) var(--s5);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  border: 0;
+  border-radius: var(--radius-8);
+  font-size: var(--f16);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--muted);
+  color: var(--white);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.btn-danger:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Back Button */
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: var(--f16);
+  cursor: pointer;
+  padding: var(--s2) 0;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--primary-600);
+}
+
+/* Error Messages */
+.error-message {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-8);
+  padding: var(--s3) var(--s4);
+  margin: var(--s5);
+  font-size: var(--f14);
+  text-align: center;
+}
+
+/* Loading States */
+.loading {
+  text-align: center;
+  padding: var(--s8) var(--s5);
+  color: var(--muted);
+}
+
+/* Media Queries */
+@media (min-width: 768px) {
+  .page-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    padding: var(--s6) var(--s7);
+  }
+
+  .page-header h1 {
+    font-size: var(--f32);
+    margin-bottom: var(--s6);
+  }
+
+  .card-header {
+    padding: var(--s7);
+  }
+
+  .card-header h1 {
+    font-size: var(--f28);
+  }
+
+  .card-content {
+    padding: var(--s7);
+  }
+
+  .btn {
+    width: auto;
+    min-width: 120px;
+    padding: var(--s3) var(--s6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .btn {
+    min-width: 140px;
+    padding: 14px 28px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-600);
+  }
+  .btn-secondary:hover {
+    background: #545b62;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #c82333;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgba(0, 123, 255, 0.45);
+  outline-offset: 2px;
+}
